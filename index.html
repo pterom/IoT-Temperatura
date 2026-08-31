@@ -13,6 +13,7 @@
   </h2>
 
   <h1>Umidade</h1>
+  
   <h2>
     <span id="umidade">--</span> %
   </h2>
@@ -48,6 +49,9 @@
       console.log("Mensagem:", message.toString());
 
       document.getElementById("temperatura").innerText =
+        message.toString();
+
+      document.getElementById("umidade").innerText = 
         message.toString();
 
     });
