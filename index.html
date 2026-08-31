@@ -31,7 +31,6 @@
 
       client.subscribe(
         "senai/aula01/esp32/temperatura/dias",
-        "senai/aula01/esp32/umidade/dias",
         function (erro) {
 
           if (!erro) {
@@ -41,6 +40,17 @@
         }
       );
 
+      client.subscribe(
+        "senai/aula01/esp32/umidade/dias",
+        function (erro) {
+
+          if (!erro) {
+            console.log("Inscrito no tópico!");
+          }
+        
+        }
+      );
+      
     });
 
     client.on("message", function (topic, message) {
