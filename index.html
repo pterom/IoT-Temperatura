@@ -65,13 +65,13 @@ client.on("connect", function (){
 
     });
 
-    client.on("message", function (topic, message) {
+    client.on("message2", function (topic2, message2) {
 
-      console.log("Tópico:", topic);
-      console.log("Mensagem:", message.toString());
+      console.log("Tópico:", topic2);
+      console.log("Mensagem:", message2.toString());
 
       document.getElementById("umidade").innerText =
-        message.toString();
+        message2.toString();
 
     });
 
