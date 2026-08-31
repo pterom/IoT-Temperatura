@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperatura MQTT</title>
+</head>
+<body>
+
+  <h1>Temperatura</h1>
+
+  <h2>
+    <span id="temperatura">--</span> °C
+  </h2>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+  <script>
+    const broker = "wss://test.mosquitto.org:8081";
+
+    const client = mqtt.connect(broker);
+
+    client.on("connect", function () {
+
+      console.log("Conectado ao Broker MQTT!");
+
+      client.subscribe(
+        "senai/aula01/esp32/temperatura/dias",
+        function (erro) {
+
+          if (!erro) {
+            console.log("Inscrito no tópico!");
+          }
+
+        }
+      );
+
+    });
+
+    client.on("message", function (topic, message) {
+
+      console.log("Tópico:", topic);
+      console.log("Mensagem:", message.toString());
+
+      document.getElementById("temperatura").innerText =
+        message.toString();
+
+    });
+
+    client.on("error", function (erro) {
+      console.log("Erro MQTT:", erro);
+    });
+  </script>
+
+</body>
+</html>
