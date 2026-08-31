@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>Temperatura MQTT</title>
+  <title>Temperatura/Umidade MQTT</title>
 </head>
 <body>
 
@@ -10,6 +10,11 @@
 
   <h2>
     <span id="temperatura">--</span> °C
+  </h2>
+
+  <h1>Umidade</h1>
+  <h2>
+    <span id="umidade">--</span> %
   </h2>
 
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
@@ -25,6 +30,7 @@
 
       client.subscribe(
         "senai/aula01/esp32/temperatura/dias",
+        "senai/aula01/esp32/umidade/dias",
         function (erro) {
 
           if (!erro) {
