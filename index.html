@@ -63,7 +63,14 @@ client.on("connect", function (){
       document.getElementById("temperatura").innerText =
         message.toString();
 
-      document.getElementById("umidade").innerText = 
+    });
+
+    client.on("message", function (topic, message) {
+
+      console.log("Tópico:", topic);
+      console.log("Mensagem:", message.toString());
+
+      document.getElementById("umidade").innerText =
         message.toString();
 
     });
